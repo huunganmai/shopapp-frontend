@@ -1,4 +1,29 @@
 @import '../../styles/shared-styles.scss';
+
+// :host {
+//     height: 100vh;
+// }
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Đảm bảo chiếm toàn bộ chiều cao của viewport */
+}
+
+.container {
+    //height: 100%;
+    position: relative;
+    flex: 1;
+    padding: 20px;
+}
+
+app-footer {
+    padding: 20px;
+    //position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
 .intro-section {
     color: white;
     padding: 20px;
