@@ -112,7 +112,7 @@ export class OrderComponent implements OnInit {
                     debugger;
                     alert('Đặt hàng thành công');
                     this.cartService.clearCart();
-                    this.router.navigate([`/orders/${response.data.id}`]);
+                    this.router.navigate([`/orders/${response.data.id}`], { state: { order_data: response.data } });
                 },
                 complete: () => {
                     debugger;
