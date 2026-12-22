@@ -39,6 +39,7 @@ export class DetailOrderAdminComponent implements OnInit {
 
     getOrderDetail() {
         this.orderId = Number(this.route.snapshot.paramMap.get('id'));
+        // GET /api/v1/orders/{id} — full order info including order_details
         this.orderService.getOrderById(this.orderId).subscribe({
             next: (response: ApiResponse) => {
                 this.orderResponse.id = response.data.id;
@@ -56,12 +57,6 @@ export class DetailOrderAdminComponent implements OnInit {
                         response.data.order_date[2]
                     );
                 }
-                this.orderResponse.order_details = response.data.order_details.map((order_detail: any) => {
-                    order_detail.product.thumbnail = `${environment.apiBaseUrl}/product-images/${order_detail.product.thumbnail}`;
-                    order_detail.number_of_products = order_detail.numberOfProducts;
-                    //order_detail.total_money = order_detail.totalMoney
-                    return order_detail;
-                });
                 this.orderResponse.payment_method = response.data.payment_method;
                 if (response.data.shipping_date) {
                     this.orderResponse.shipping_date = new Date(
@@ -72,8 +67,20 @@ export class DetailOrderAdminComponent implements OnInit {
                 }
                 this.orderResponse.shipping_method = response.data.shipping_method;
                 this.orderResponse.status = response.data.status;
-            },
-            complete: () => {
+
+                // GET /api/v1/order-details/order/{id} — line items with product thumbnails
+                this.orderService.getOrderDetailsByOrderId(this.orderId).subscribe({
+                    next: (detailResponse: ApiResponse) => {
+                        this.orderResponse.order_details = detailResponse.data.map((order_detail: any) => {
+                            order_detail.product.thumbnail = `${environment.apiBaseUrl}/product-images/${order_detail.product.thumbnail}`;
+                            order_detail.number_of_products = order_detail.numberOfProducts;
+                            return order_detail;
+                        });
+                    },
+                    error: (error: any) => {
+                        console.error("Can't fetch order details: ", error);
+                    }
+                });
             },
             error: (error: any) => {
                 console.error("Can't fetch order by id: ", error);

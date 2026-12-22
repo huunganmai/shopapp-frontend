@@ -25,6 +25,10 @@ export class OrderService {
     }
 
     getOrderById(orderId: number): Observable<ApiResponse> {
+        return this.http.get<ApiResponse>(`${this.orderApi}/${orderId}`);
+    }
+
+    getOrderDetailsByOrderId(orderId: number): Observable<ApiResponse> {
         return this.http.get<ApiResponse>(`${this.orderDetailApi}/order/${orderId}`);
     }
 
