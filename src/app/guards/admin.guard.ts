@@ -17,7 +17,6 @@ export class AdminGuard {
         const isUserInvalid = this.tokenService.getUserId() > 0;
         this.userResponse = this.userService.getUserResponseFromStorage();
         const isAdmin = this.userResponse?.role.name === 'admin';
-        debugger;
         if (!isTokenExpried && isUserInvalid && isAdmin) {
             return true;
         } else {
@@ -28,6 +27,5 @@ export class AdminGuard {
 }
 
 export const AdminGuardFn: CanActivateFn = (next: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
-    debugger;
     return inject(AdminGuard).canActivate(next, state);
 };

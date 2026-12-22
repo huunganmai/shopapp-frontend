@@ -29,7 +29,6 @@ export class CartService {
     }
 
     addToCart(productId: number, quantity: number = 1) {
-        debugger;
         if (this.cart.has(productId)) {
             this.cart.set(productId, this.cart.get(productId)! + quantity);
         } else {
@@ -40,7 +39,6 @@ export class CartService {
     }
 
     saveCartToLocalStorage(): void {
-        debugger;
         localStorage.setItem(this.getCartKey(), JSON.stringify(Array.from(this.cart.entries())));
     }
 

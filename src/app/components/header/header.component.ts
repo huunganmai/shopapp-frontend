@@ -17,7 +17,6 @@ export class HeaderComponent implements OnInit {
     constructor(private router: Router, private userService: UserService, private tokenService: TokenService) {}
 
     ngOnInit(): void {
-        debugger;
         this.userResponse = this.userService.getUserResponseFromStorage();
         const url = this.router.url;
         switch (url) {
@@ -53,7 +52,6 @@ export class HeaderComponent implements OnInit {
 
     handleItemClick(index: number) {
         if (index === 0) {
-            debugger;
             this.router.navigate(['/user-profile']);
         } else if (index === 2) {
             this.userService.logout();

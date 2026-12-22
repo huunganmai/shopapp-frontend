@@ -43,7 +43,6 @@ export class OrderService {
     }
 
     deleteOrderById(id: number): Observable<ApiResponse> {
-        debugger;
         return this.http.delete<ApiResponse>(`${this.orderApi}/${id}`, this.apiAuthConfig);
     }
 

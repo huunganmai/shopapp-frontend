@@ -58,7 +58,6 @@ export class UserService {
 
     saveUserResponseToLocalStorage(userResponse?: UserResponse) {
         try {
-            debugger;
             if (!userResponse) {
                 return;
             }
@@ -70,7 +69,6 @@ export class UserService {
 
     saveUserResponseToSessionStorage(userResponse?: UserResponse) {
         try {
-            debugger;
             if (!userResponse) {
                 return;
             }

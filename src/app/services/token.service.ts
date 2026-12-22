@@ -19,7 +19,6 @@ export class TokenService {
     constructor(private http: HttpClient, private httpUtilService: HttpUtilService) {}
 
     getToken(): string {
-        debugger;
         return localStorage.getItem(this.TOKEN_KEY) ?? sessionStorage.getItem(this.TOKEN_KEY) ?? '';
     }
 
@@ -49,7 +48,6 @@ export class TokenService {
     }
 
     getUserId(): number {
-        debugger;
         const token = this.getToken();
         if (!token) {
             return 0;

@@ -18,17 +18,13 @@ export class InsertCategoryAdminComponent implements OnInit {
     ngOnInit(): void {}
 
     insertCategory(insertCategoryDTO: InsertCategoryDTO) {
-        debugger;
         this.categoryService.insertCategory(insertCategoryDTO).subscribe({
             next: response => {
-                debugger;
                 this.router.navigate(['/admin/categories']);
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't insert category: ", error);
             }
         });

@@ -11,7 +11,6 @@ export class AuthGuard {
     canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
         const isTokenExpried = this.tokenService.isTokenExpired();
         const isUserInvalid = this.tokenService.getUserId() > 0;
-        debugger;
         if (!isTokenExpried && isUserInvalid) {
             return true;
         } else {
@@ -22,6 +21,5 @@ export class AuthGuard {
 }
 
 export const AuthGuardFn: CanActivateFn = (next: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
-    debugger;
     return inject(AuthGuard).canActivate(next, state);
 };

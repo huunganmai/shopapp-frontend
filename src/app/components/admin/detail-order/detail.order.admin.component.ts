@@ -34,16 +34,13 @@ export class DetailOrderAdminComponent implements OnInit {
     constructor(private orderService: OrderService, private route: ActivatedRoute, private router: Router) {}
 
     ngOnInit(): void {
-        debugger;
         this.getOrderDetail();
     }
 
     getOrderDetail() {
-        debugger;
         this.orderId = Number(this.route.snapshot.paramMap.get('id'));
         this.orderService.getOrderById(this.orderId).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 this.orderResponse.id = response.data.id;
                 this.orderResponse.user_id = response.data.user_id;
                 this.orderResponse.fullname = response.data.fullname;
@@ -75,30 +72,23 @@ export class DetailOrderAdminComponent implements OnInit {
                 }
                 this.orderResponse.shipping_method = response.data.shipping_method;
                 this.orderResponse.status = response.data.status;
-                debugger;
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't fetch order by id: ", error);
             }
         });
     }
 
     saveOrder() {
-        debugger;
         this.orderService.updateOrder(this.orderId, new OrderDTO(this.orderResponse)).subscribe({
             next: (response: any) => {
-                debugger;
                 this.router.navigate(['../'], { relativeTo: this.route });
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't update order: ", error);
             }
         });

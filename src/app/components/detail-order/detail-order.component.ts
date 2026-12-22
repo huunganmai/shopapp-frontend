@@ -47,7 +47,6 @@ export class DetailOrderComponent implements OnInit {
     }
 
     getOrderDetails(): void {
-        debugger;
 
         this.orderResponse.id = this.orderData.order_data.id;
         this.orderResponse.user_id = this.orderData.order_data.user_id;
@@ -77,7 +76,6 @@ export class DetailOrderComponent implements OnInit {
         const orderId = Number(this.route.snapshot.paramMap.get('id'));
         const orderResponse = this.orderService.getOrderById(orderId).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 // this.orderResponse.order_date = new Date(
                 //     response.data.order_date[0],
                 //     response.data.order_date[1] - 1,
@@ -89,17 +87,14 @@ export class DetailOrderComponent implements OnInit {
                 //     response.data.shipping_date[2]
                 // );
 
-                debugger;
                 this.orderResponse.order_details = response.data.map((orderDetail: OrderDetail) => {
                     orderDetail.product.thumbnail = `${environment.apiBaseUrl}/product-images/${orderDetail.product.thumbnail}`;
                     return orderDetail;
                 });
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error('Cannot fetch order by Id: ', error);
             }
         });
