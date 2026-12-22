@@ -25,6 +25,10 @@ export class OrderService {
     }
 
     getOrderById(orderId: number): Observable<ApiResponse> {
+        return this.http.get<ApiResponse>(`${this.orderApi}/${orderId}`);
+    }
+
+    getOrderDetailsByOrderId(orderId: number): Observable<ApiResponse> {
         return this.http.get<ApiResponse>(`${this.orderDetailApi}/order/${orderId}`);
     }
 
@@ -43,7 +47,6 @@ export class OrderService {
     }
 
     deleteOrderById(id: number): Observable<ApiResponse> {
-        debugger;
         return this.http.delete<ApiResponse>(`${this.orderApi}/${id}`, this.apiAuthConfig);
     }
 

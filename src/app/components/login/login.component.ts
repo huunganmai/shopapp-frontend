@@ -35,25 +35,20 @@ export class LoginComponent implements OnInit {
     ) {}
 
     ngOnInit() {
-        debugger;
         this.roleService.getRoles().subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 this.roles = response.data;
                 this.selectedRole = response.data.length > 0 ? response.data[0] : undefined;
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error('Error getting roles:', error);
             }
         });
     }
 
     login() {
-        debugger;
         const loginDTO = {
             phone_number: this.phoneNumber,
             password: this.password,
@@ -62,7 +57,6 @@ export class LoginComponent implements OnInit {
 
         this.userService.login(loginDTO).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 const { token, refresh_token: refreshToken } = response.data;
                 if (this.rememberLogin) {
                     this.tokenService.setTokenToLocalStorage(token);
@@ -73,14 +67,12 @@ export class LoginComponent implements OnInit {
 
                 this.userService.getUserDetail(token).subscribe({
                     next: (response: ApiResponse) => {
-                        debugger;
                         this.userResponse = {
                             ...response.data,
                             date_of_birth: new Date(response.data.date_of_birth)
                         };
 
                         if (this.rememberLogin) {
-                            debugger;
                             this.userService.saveUserResponseToLocalStorage(this.userResponse);
                         } else {
                             this.userService.saveUserResponseToSessionStorage(this.userResponse);
@@ -93,19 +85,15 @@ export class LoginComponent implements OnInit {
                         }
                     },
                     complete: () => {
-                        debugger;
                     },
                     error: (error: HttpErrorResponse) => {
-                        debugger;
                         console.error('Cannot fetch user detail: ', error);
                     }
                 });
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error('Cannot fetch user detail: ', error);
                 alert(`Cannot register, error: ${error.error}`);
             }

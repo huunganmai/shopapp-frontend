@@ -61,7 +61,6 @@ export class RegisterComponent {
 
         this.userService.register(registerDTO).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 if (response && (response.status === '200' || response.status === '201')) {
                     this.router.navigate(['/login']);
                 } else {
@@ -69,7 +68,6 @@ export class RegisterComponent {
                 }
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
                 alert(`Cannot register, error: ${error.error}`);

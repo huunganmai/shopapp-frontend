@@ -30,11 +30,9 @@ export class HomeComponent implements OnInit {
         private categoryService: CategoryService,
         private router: Router
     ) {
-        debugger;
     }
 
     ngOnInit() {
-        debugger;
         this.currentPage = Number(localStorage.getItem('currentProductPage')) || 0;
         this.getProducts(this.keyword, this.selectedCategoryId, this.currentPage, this.itemsPerPage);
         this.getCategories(1, 10);
@@ -43,7 +41,6 @@ export class HomeComponent implements OnInit {
     getProducts(keyword: string, selectedCategoryId: number, page: number, limit: number) {
         this.productService.getProducts(keyword, selectedCategoryId, page, limit).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 response.data.products.forEach((product: Product) => {
                     product.url = `${environment.apiBaseUrl}/product-images/${product.thumbnail}`;
                 });
@@ -52,10 +49,8 @@ export class HomeComponent implements OnInit {
                 this.visiblePages = this.generateVisiblePageArray(this.currentPage, this.totalPages);
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error('Error fetching product: ', error);
             }
         });
@@ -64,11 +59,9 @@ export class HomeComponent implements OnInit {
     getCategories(page: number, limit: number) {
         this.categoryService.getCategories(page, limit).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 this.categories = response.data;
             },
             complete: () => {
-                debugger;
             },
             error: (error: HttpErrorResponse) => {
                 console.error(error?.error?.message ?? '');
@@ -77,14 +70,12 @@ export class HomeComponent implements OnInit {
     }
 
     onPageChange(page: number) {
-        debugger;
         this.currentPage = page > 0 ? page : 0;
         localStorage.setItem('currentProductPage', String(this.currentPage));
         this.getProducts(this.keyword, this.selectedCategoryId, this.currentPage, this.itemsPerPage);
     }
 
     onProductClick(productId: number) {
-        debugger;
         this.router.navigate(['/products', productId]);
     }
 

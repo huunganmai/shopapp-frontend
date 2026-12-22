@@ -45,7 +45,6 @@ export class OrderComponent implements OnInit {
         private formBuilder: FormBuilder,
         private router: Router
     ) {
-        debugger;
         this.orderForm = this.formBuilder.group({
             fullname: ['', Validators.required],
             email: ['', Validators.email],
@@ -58,7 +57,6 @@ export class OrderComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        debugger;
         this.orderData.user_id = this.tokenService.getUserId();
         const cart = this.cartService.getCart();
         const productIds = Array.from(cart.keys());
@@ -70,7 +68,6 @@ export class OrderComponent implements OnInit {
         this.productService.getProductByIds(productIds).subscribe({
             next: (response: ApiResponse) => {
                 this.cartItems = productIds.map(productId => {
-                    debugger;
                     const product = response.data.find((product: any) => product.id === productId);
                     if (product) {
                         product.thumbnail = `${environment.apiBaseUrl}/product-images/${product.thumbnail}`;
@@ -82,18 +79,15 @@ export class OrderComponent implements OnInit {
                 });
             },
             complete: () => {
-                debugger;
                 this.calculateTotal();
             },
             error: (error: any) => {
-                debugger;
                 console.error('Error fetching detail:', error);
             }
         });
     }
 
     placeOrder() {
-        debugger;
         if (this.orderForm.valid) {
             this.orderData = {
                 ...this.orderData,
@@ -109,17 +103,14 @@ export class OrderComponent implements OnInit {
             }
             this.orderService.placeOrder(this.orderData).subscribe({
                 next: (response: ApiResponse) => {
-                    debugger;
                     alert('Đặt hàng thành công');
                     this.cartService.clearCart();
                     this.router.navigate([`/orders/${response.data.id}`], { state: { order_data: response.data } });
                 },
                 complete: () => {
-                    debugger;
                     this.calculateTotal();
                 },
                 error: (error: any) => {
-                    debugger;
                     console.error('Cannot order: ', error);
                 }
             });

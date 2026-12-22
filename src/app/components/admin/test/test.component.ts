@@ -8,11 +8,9 @@ import { Component, OnInit } from '@angular/core';
 export class TestComponent implements OnInit {
     activeItem: number = 0;
     constructor() {
-        debugger;
     }
 
     ngOnInit(): void {
-        debugger;
     }
 
     onItemClick(item: number) {

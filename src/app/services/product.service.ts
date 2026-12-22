@@ -48,7 +48,6 @@ export class ProductService {
     }
 
     uploadImage(productId: number, images: File[]): Observable<ApiResponse> {
-        debugger;
         const formData = new FormData();
         for (let i = 0; i < images.length; i++) {
             formData.append('files', images[i]);

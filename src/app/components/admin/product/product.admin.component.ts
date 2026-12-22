@@ -23,7 +23,6 @@ export class ProductAdminComponent implements OnInit {
     constructor(private productService: ProductService, private router: Router) {}
 
     ngOnInit(): void {
-        debugger;
         this.currentPage = Number(localStorage.getItem('currentProductAdminPage')) || 0;
         this.getProducts(this.keyword, this.selectedCategoryId, this.currentPage, this.itemsPerPage);
     }
@@ -31,7 +30,6 @@ export class ProductAdminComponent implements OnInit {
     getProducts(keyword: string, selectedCategoryId: number, page: number, limit: number) {
         this.productService.getProducts(keyword, selectedCategoryId, page, limit).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 response.data.products.forEach((product: Product) => {
                     if (product) {
                         product.url = `${environment.apiBaseUrl}/product-images/${product.thumbnail}`;
@@ -42,17 +40,14 @@ export class ProductAdminComponent implements OnInit {
                 this.visiblePages = this.generateVisiblePageArray(this.currentPage, this.totalPages);
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't get products: ", error);
             }
         });
     }
 
     searchProduct() {
-        debugger;
         this.currentPage = 0;
         this.itemsPerPage = 12;
         this.getProducts(this.keyword, this.selectedCategoryId, this.currentPage, this.itemsPerPage);
@@ -66,29 +61,23 @@ export class ProductAdminComponent implements OnInit {
     }
 
     insertProduct() {
-        debugger;
         this.router.navigate(['/admin/products/insert']);
     }
 
     updateProduct(productId: number) {
-        debugger;
         this.router.navigate(['/admin/products/update', productId]);
     }
 
     deleteProduct(productDelete: Product) {
-        debugger;
         const confirmation = window.confirm('Bạn có chắc chắn muốn xóa sản phẩm');
         if (confirmation) {
             this.productService.deleteProductById(productDelete.id).subscribe({
                 next: (response: any) => {
-                    debugger;
                     this.products = this.products.filter(product => product.id !== productDelete.id);
                 },
                 complete: () => {
-                    debugger;
                 },
                 error: (error: any) => {
-                    debugger;
                     console.error("Can't delete product: ", error);
                 }
             });

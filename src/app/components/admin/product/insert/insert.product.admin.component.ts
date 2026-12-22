@@ -29,22 +29,17 @@ export class InsertProductAdminComponent implements OnInit {
     ) {}
 
     ngOnInit(): void {
-        debugger;
         this.getCategories(0, 12);
     }
 
     getCategories(page: number, limit: number) {
-        debugger;
         this.categoryService.getCategories(page, limit).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 this.categories = response.data;
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't fetch categories: ", error);
             }
         });
@@ -60,31 +55,24 @@ export class InsertProductAdminComponent implements OnInit {
     }
 
     insertProduct() {
-        debugger;
         this.productService.insertProduct(this.insertProductDTO).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 if (this.insertProductDTO.images.length > 0) {
                     this.productService.uploadImage(response.data.id, this.insertProductDTO.images).subscribe({
                         next: (response: any) => {
-                            debugger;
                             this.router.navigate(['..'], { relativeTo: this.route });
                         },
                         complete: () => {
-                            debugger;
                         },
                         error: (error: any) => {
-                            debugger;
                             console.error("Can't upload image: ", error);
                         }
                     });
                 }
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't insert product: ", error);
             }
         });

@@ -34,16 +34,14 @@ export class DetailOrderAdminComponent implements OnInit {
     constructor(private orderService: OrderService, private route: ActivatedRoute, private router: Router) {}
 
     ngOnInit(): void {
-        debugger;
         this.getOrderDetail();
     }
 
     getOrderDetail() {
-        debugger;
         this.orderId = Number(this.route.snapshot.paramMap.get('id'));
+        // GET /api/v1/orders/{id} — full order info including order_details
         this.orderService.getOrderById(this.orderId).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 this.orderResponse.id = response.data.id;
                 this.orderResponse.user_id = response.data.user_id;
                 this.orderResponse.fullname = response.data.fullname;
@@ -59,12 +57,6 @@ export class DetailOrderAdminComponent implements OnInit {
                         response.data.order_date[2]
                     );
                 }
-                this.orderResponse.order_details = response.data.order_details.map((order_detail: any) => {
-                    order_detail.product.thumbnail = `${environment.apiBaseUrl}/product-images/${order_detail.product.thumbnail}`;
-                    order_detail.number_of_products = order_detail.numberOfProducts;
-                    //order_detail.total_money = order_detail.totalMoney
-                    return order_detail;
-                });
                 this.orderResponse.payment_method = response.data.payment_method;
                 if (response.data.shipping_date) {
                     this.orderResponse.shipping_date = new Date(
@@ -75,30 +67,35 @@ export class DetailOrderAdminComponent implements OnInit {
                 }
                 this.orderResponse.shipping_method = response.data.shipping_method;
                 this.orderResponse.status = response.data.status;
-                debugger;
-            },
-            complete: () => {
-                debugger;
+
+                // GET /api/v1/order-details/order/{id} — line items with product thumbnails
+                this.orderService.getOrderDetailsByOrderId(this.orderId).subscribe({
+                    next: (detailResponse: ApiResponse) => {
+                        this.orderResponse.order_details = detailResponse.data.map((order_detail: any) => {
+                            order_detail.product.thumbnail = `${environment.apiBaseUrl}/product-images/${order_detail.product.thumbnail}`;
+                            order_detail.number_of_products = order_detail.numberOfProducts;
+                            return order_detail;
+                        });
+                    },
+                    error: (error: any) => {
+                        console.error("Can't fetch order details: ", error);
+                    }
+                });
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't fetch order by id: ", error);
             }
         });
     }
 
     saveOrder() {
-        debugger;
         this.orderService.updateOrder(this.orderId, new OrderDTO(this.orderResponse)).subscribe({
             next: (response: any) => {
-                debugger;
                 this.router.navigate(['../'], { relativeTo: this.route });
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't update order: ", error);
             }
         });

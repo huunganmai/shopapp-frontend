@@ -35,14 +35,12 @@ export class TokenInterceptor implements HttpInterceptor {
     }
 
     handle401Error(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-        debugger;
         if (!this.isRefreshing) {
             this.isRefreshing = true;
             // this.refreshTokenSubject.next(null);
             const refreshTokenDTO = { refresh_token: this.tokenService.getRefreshToken() };
             return this.tokenService.refreshToken(refreshTokenDTO).pipe(
                 switchMap((response: any) => {
-                    debugger;
                     this.isRefreshing = false;
                     this.tokenService.setTokenToLocalStorage(response.data.token);
                     this.tokenService.setRefreshTokenToLocalStorage(response.data.refresh_token);

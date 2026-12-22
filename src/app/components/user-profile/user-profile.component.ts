@@ -40,11 +40,9 @@ export class UserProfileComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        debugger;
         this.token = this.tokenService.getToken();
         this.userService.getUserDetail(this.token).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
                 this.userResponse = {
                     ...response.data,
                     date_of_birth: new Date(response.data.date_of_birth)
@@ -57,10 +55,8 @@ export class UserProfileComponent implements OnInit {
                 });
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error('Cannot fetch user by token: ', error);
             }
         });
@@ -69,7 +65,6 @@ export class UserProfileComponent implements OnInit {
     passwordMatchValidator() {}
 
     save(): void {
-        debugger;
         if (this.userProfileForm.valid) {
             const updateUserDTO: UpdateUserDTO = {
                 fullname: this.userProfileForm.get('fullname')?.value,
@@ -81,16 +76,13 @@ export class UserProfileComponent implements OnInit {
             };
             this.userService.updateUser(this.token, updateUserDTO).subscribe({
                 next: (response: any) => {
-                    debugger;
                     this.userService.removeUserResponseFromStorage();
                     this.tokenService.removeToken();
                     this.router.navigate(['/login']);
                 },
                 complete: () => {
-                    debugger;
                 },
                 error: (error: any) => {
-                    debugger;
                     console.error('Cannot update user: ', error);
                 }
             });

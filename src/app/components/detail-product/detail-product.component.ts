@@ -34,18 +34,15 @@ export class DetailProductComponent implements OnInit {
         if (!isNaN(this.productId)) {
             this.productService.getDetailProducts(this.productId).subscribe({
                 next: (response: ApiResponse) => {
-                    debugger;
                     if (response.data.product_images && response.data.product_images.length > 0) {
                         response.data.product_images.forEach((product_image: ProductImage) => {
                             product_image.image_url = `${environment.apiBaseUrl}/product-images/${product_image.image_url}`;
                         });
                     }
-                    debugger;
                     this.product = response.data;
                     this.showImage(0);
                 },
                 complete: () => {
-                    debugger;
                 },
                 error: (error: any) => {
                     console.error('Error fetching detail product: ', error);
@@ -55,7 +52,6 @@ export class DetailProductComponent implements OnInit {
     }
 
     showImage(index: number): void {
-        debugger;
         if (this.product && this.product.product_images && this.product.product_images.length > 0) {
             if (index < 0) {
                 index = 0;
@@ -67,22 +63,18 @@ export class DetailProductComponent implements OnInit {
     }
 
     nextImage(): void {
-        debugger;
         this.showImage(this.currentImageIndex + 1);
     }
 
     previousImage(): void {
-        debugger;
         this.showImage(this.currentImageIndex - 1);
     }
 
     thumbnailClick(index: number): void {
-        debugger;
         this.showImage(index);
     }
 
     addToCart(): void {
-        debugger;
         this.isPressedAddToCart = true;
         if (this.product) {
             this.cartService.addToCart(this.product.id, this.quantity);
@@ -110,7 +102,6 @@ export class DetailProductComponent implements OnInit {
     }
 
     buyNow(): void {
-        debugger;
         if (this.isPressedAddToCart) {
             this.router.navigate(['/orders']);
         } else {

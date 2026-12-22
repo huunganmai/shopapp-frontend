@@ -21,7 +21,6 @@ export class OrderAdminComponent implements OnInit {
     constructor(private orderService: OrderService, private router: Router) {}
 
     ngOnInit(): void {
-        debugger;
         this.currentPage = Number(localStorage.getItem('currentOrderAdminPage'));
         this.getAllOrder(this.keyword, this.currentPage, this.itemsPerPage);
     }
@@ -29,48 +28,38 @@ export class OrderAdminComponent implements OnInit {
     searchOrder() {
         this.currentPage = 0;
         this.itemsPerPage = 12;
-        debugger;
         this.getAllOrder(this.keyword, this.currentPage, this.itemsPerPage);
     }
 
     getAllOrder(keyword: string, page: number, limit: number) {
-        debugger;
         this.orderService.getOrderByKeyword(keyword, page, limit).subscribe({
             next: (response: ApiResponse) => {
-                debugger;
-                this.orders = response.data.orderResponses;
+                this.orders = response.data.orders;
                 this.totalPages = response.data.totalPages;
                 this.visiblePages = this.generateVisiblePageArray(this.currentPage, this.totalPages);
             },
             complete: () => {
-                debugger;
             },
             error: (error: any) => {
-                debugger;
                 console.error("Can't fetch all orders");
             }
         });
     }
 
     viewDetails(order: OrderResponse) {
-        debugger;
         this.router.navigate(['/admin/orders', order.id]);
     }
 
     deleteOrder(id: number) {
-        debugger;
         const confirmation = window.confirm('Are you sure you want to delete this order?');
         if (confirmation) {
             this.orderService.deleteOrderById(id).subscribe({
                 next: (response: any) => {
-                    debugger;
                     location.reload();
                 },
                 complete: () => {
-                    debugger;
                 },
                 error: (error: any) => {
-                    debugger;
                     console.error("Can't delete order with id: ", id, ' ', error);
                 }
             });
@@ -92,7 +81,6 @@ export class OrderAdminComponent implements OnInit {
     }
 
     onPageChange(page: number) {
-        debugger;
         this.currentPage = page < 0 ? 0 : page;
         localStorage.setItem('currentOrderAdminPage', page.toString());
         this.getAllOrder(this.keyword, this.currentPage, this.itemsPerPage);
