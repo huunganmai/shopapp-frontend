@@ -34,7 +34,7 @@ export class OrderAdminComponent implements OnInit {
     getAllOrder(keyword: string, page: number, limit: number) {
         this.orderService.getOrderByKeyword(keyword, page, limit).subscribe({
             next: (response: ApiResponse) => {
-                this.orders = response.data.orderResponses;
+                this.orders = response.data.orders;
                 this.totalPages = response.data.totalPages;
                 this.visiblePages = this.generateVisiblePageArray(this.currentPage, this.totalPages);
             },
